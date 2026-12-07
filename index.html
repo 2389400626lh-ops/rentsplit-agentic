@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentSplit Agentic — Open Agentic Web Shared-Expense &amp; Settlement Workbench</title>
+  <meta name="description" content="Open Agentic Web (MVP Profile 0.3) roommate & group expense splitter with minimum-cash-flow debt simplification, SHA-256 settlement receipts, and browser-native multi-agent assistant." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div>
+          <h1>RentSplit Agentic</h1>
+          <p>Open Agentic Web · MVP Profile 0.3 · Minimum-Cash-Flow Settlement</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <a class="badge-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a class="badge-link" href="./rentsplit_ledger.network.json" target="_blank" rel="noopener">network.json</a>
+        <a class="badge-link accent" href="#assistant">🤖 Open Agent Assistant</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card">
+      <div>
+        <span class="pill-tag">🌐 OPEN AGENTIC WEB CHALLENGE · BROWSER-NATIVE MULTI-AGENT SITE</span>
+        <h2>Split Shared Rent &amp; Bills in Minimum Transfers — Manually or via Open AI Agents.</h2>
+        <p class="hero-sub">
+          Manage roommate expenses, weight rent by room size, compute the fewest possible settlement transfers, and seal
+          an immutable <strong>Web Crypto SHA-256 Settlement Receipt</strong>. Every site operation is exposed as a typed
+          Open Agentic Web action (<code>read</code>, <code>write</code>, and visitor-confirmed <code>irreversible</code>)
+          with a CORS-enabled cross-site Action Bridge.
+        </p>
+      </div>
+      <div class="hero-metrics" id="heroMetrics">
+        <div class="metric-box">
+          <span class="metric-lbl">Total Shared Spend</span>
+          <strong id="metricTotal">$0.00</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-lbl">Min Transfers Needed</span>
+          <strong id="metricTransfers">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-lbl">Ledger Version</span>
+          <strong id="metricVersion">v1</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Left Column: Roommates + Add Expense + Expenses Table -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="householdTitle">Campus Apartment 4B — Dec 2026</h3>
+            <p class="muted">Roommates &amp; room-size rent weights (used for weighted rent splits)</p>
+          </div>
+        </div>
+        <div id="membersGrid" class="members-grid"></div>
+
+        <hr class="divider" />
+
+        <h4>Add Shared Expense</h4>
+        <form id="expenseForm" class="expense-form">
+          <div class="form-row">
+            <label>
+              Description
+              <input id="expTitle" type="text" placeholder="e.g. Water Bill or Cleaning Supplies" required maxlength="80" />
+            </label>
+            <label>
+              Category
+              <select id="expCategory">
+                <option value="Rent">Rent</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Internet">Internet</option>
+                <option value="Supplies">Supplies</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Paid By
+              <select id="expPaidBy"></select>
+            </label>
+            <label>
+              Amount (USD)
+              <input id="expAmount" type="number" step="0.01" min="0.01" max="50000" placeholder="45.00" required />
+            </label>
+            <label>
+              Split Mode
+              <select id="expSplitMode">
+                <option value="equal">Equal (All 4)</option>
+                <option value="weighted">Weighted by Room</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">+ Add Shared Expense</button>
+            <span id="formFeedback" class="feedback-msg" role="status"></span>
+          </div>
+        </form>
+
+        <hr class="divider" />
+
+        <div class="panel-head">
+          <h4>Recorded Expenses</h4>
+          <span id="expenseCountPill" class="count-pill">0 items</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Item</th>
+                <th>Paid By</th>
+                <th>Mode</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="expensesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Column: Minimum-Cash-Flow Settlement + SHA-256 Receipt Seal -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Minimum-Cash-Flow Settlement Plan</h3>
+            <p class="muted">Optimized transfer graph that settles all net balances in the fewest payments</p>
+          </div>
+        </div>
+
+        <div id="transfersList" class="transfers-list"></div>
+
+        <hr class="divider" />
+
+        <h4>Finalize &amp; Seal Settlement Receipt (Irreversible Action)</h4>
+        <p class="muted small">
+          Locks the current ledger snapshot and computes a browser-local <strong>Web Crypto SHA-256 Seal</strong>.
+          When triggered by the AI assistant, the browser runtime always requires your explicit confirmation first.
+        </p>
+        <form id="finalizeForm" class="finalize-form">
+          <div class="form-row">
+            <label>
+              Cycle Label
+              <input id="cycleLabel" type="text" value="December 2026" maxlength="60" required />
+            </label>
+            <label>
+              Confirmed By
+              <select id="confirmedBy"></select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-accent">🔒 Seal SHA-256 Settlement Receipt</button>
+          <span id="finalizeFeedback" class="feedback-msg" role="status"></span>
+        </form>
+
+        <div id="receiptBox" class="receipt-box hidden">
+          <div class="receipt-head">
+            <span class="receipt-badge">✓ CRYPTOGRAPHICALLY SEALED</span>
+            <strong id="rcptId"></strong>
+          </div>
+          <p id="rcptMeta" class="small muted"></p>
+          <div class="seal-block">
+            <span>SHA-256 Digest</span>
+            <code id="rcptSeal"></code>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Official Open Agentic Web Assistant Mount -->
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask RentSplit Agentic Assistant</h2>
+      <p>
+        Run our 2-agent browser-native network (<code>ledger_concierge</code> + <code>fairness_auditor</code>) using
+        your own LLM provider key (Otari, OpenRouter, Gemini, or OpenAI). The assistant reads live ledger state, adds
+        or removes expenses, audits fairness, and asks for your confirmation before sealing a SHA-256 receipt.
+      </p>
+      <p class="assistant-note">
+        Your messages and this page's ledger data go only to the LLM provider you choose in the settings below. You
+        confirm any irreversible settlement action before it runs.
+      </p>
+      <p id="assistant-status" role="status">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="contact"><strong>RentSplit Agentic</strong> · Open Agentic Web Challenge (MVP Profile 0.3)</span>
+      <span>Public Action Bridge enabled (<code>callerOrigins: ["*"]</code>) · Zero backend required</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "brand": "RentSplit Agentic Assistant",
+  "networks": [
+    {
+      "name": "rentsplit_ledger",
+      "front_man": "ledger_concierge",
+      "hocon": "./rentsplit_ledger.network.json",
+      "description": "Inspect shared roommate expenses, compute minimum-cash-flow transfers, audit split fairness, and seal SHA-256 settlement receipts.",
+      "tags": [
+        "agentified-website",
+        "finance",
+        "roommates",
+        "settlement",
+        "web-crypto"
+      ],
+      "sample_queries": [
+        "Who owes whom right now and how are the room weights applied?",
+        "Add a $64 water bill paid by Chloe split equally across all roommates.",
+        "Finalize and seal the December 2026 settlement receipt confirmed by Alice.",
+        "Can you automatically charge Ben's Venmo account for his balance?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions; public read-only state shared via Action Bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rentsplit_ledger",
+    "front_man": "ledger_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rentsplit_ledger",
+        "front_man": "ledger_concierge",
+        "aliases": [
+          "rentsplit_ledger",
+          "ledger_concierge"
+        ],
+        "url": "rentsplit_ledger"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_ledger_state",
+      "add_shared_expense",
+      "remove_expense",
+      "finalize_settlement_receipt"
+    ]
+  }
+}

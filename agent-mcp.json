@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "rentsplit_ledger",
+  "front_man": "ledger_concierge",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

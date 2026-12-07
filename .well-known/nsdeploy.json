@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rentsplit_ledger",
+      "front_man": "ledger_concierge",
+      "aliases": [
+        "rentsplit_ledger",
+        "ledger_concierge"
+      ],
+      "url": "rentsplit_ledger"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
