@@ -7,6 +7,8 @@
 > **Split shared rent & bills in minimum transfers — manually or via browser-native Open AI Agents.**  
 > Built for the **Open Agentic Web Challenge** (Cognizant AI Lab × MIT Media Lab NANDA × Mozilla Otari × AWS), strictly conforming to **Worldwide Agentic Web MVP Profile 0.3**.
 
+![RentSplit Agentic Preview](./preview.png)
+
 ---
 
 ## ✨ Live Open Agentic Website & Public Artifacts
