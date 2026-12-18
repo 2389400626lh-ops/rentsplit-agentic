@@ -8,6 +8,13 @@ export class AssistantMount {
     "Hi! I can inspect roommates and balances, add or remove shared expenses, audit split fairness, and prepare a SHA-256 settlement receipt (which you confirm before sealing).";
 
   static DIALOGS = {
+    remove_expense: {
+      title: "Remove this shared expense?",
+      sentence:
+        "This permanently removes the selected expense from the shared ledger and recalculates roommate balances.",
+      confirm: "Remove expense",
+      decline: "Keep expense",
+    },
     finalize_settlement_receipt: {
       title: "Seal this SHA-256 settlement receipt?",
       sentence:
@@ -122,6 +129,15 @@ export class AssistantMount {
   }
 
   static reviewDetails(action, args) {
+    if (action === "remove_expense") {
+      const state = App.page.getState();
+      const match = state.expenses.find((e) => e.id === args.expenseId);
+      return {
+        "Expense ID": args.expenseId,
+        "Matched Item": match ? `${match.title} ($${(match.amountCents / 100).toFixed(2)})` : "Lookup on confirm",
+        "Effect": "Permanently deletes this expense entry and updates balances.",
+      };
+    }
     if (action === "finalize_settlement_receipt") {
       const check = App.page.checkFinalizeSettlement(args);
       if (!check.ok) {

@@ -74,8 +74,8 @@ class SiteActions {
     return {
       name: "remove_expense",
       description:
-        "Remove an existing expense from the visible ledger by its exact expenseId (from website_get_ledger_state) and recalculate balances.",
-      effect: "write",
+        "Permanently remove an existing expense from the visible ledger by its exact expenseId (from website_get_ledger_state) and recalculate balances. The browser asks the visitor to confirm before executing.",
+      effect: "irreversible",
       inputSchema: {
         type: "object",
         additionalProperties: false,
